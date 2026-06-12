@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagramキャンペーン</title>
+
+    <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            padding: 50px 20px;
+            background: #f5f5f5;
+        }
+
+        h1 {
+            margin-bottom: 40px;
+        }
+
+        .button {
+            display: block;
+            width: 280px;
+            margin: 15px auto;
+            padding: 15px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .copy-btn {
+            background: #007bff;
+        }
+
+        .copy-btn:hover {
+            background: #0056b3;
+        }
+
+        .instagram-btn {
+            background: #e1306c;
+        }
+
+        .instagram-btn:hover {
+            background: #c82361;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-size: 16px;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Instagramキャンペーン</h1>
+
+    <button class="button copy-btn" onclick="copyTags()">
+        ハッシュタグをコピー
+    </button>
+
+    <button class="button instagram-btn" onclick="openInstagram()">
+        Instagramを開く
+    </button>
+
+    <div id="message"></div>
+
+    <script>
+        function copyTags() {
+            const tags =
+`#巣鴨
+#大正大学
+#blooklynmadestore
+#ブルックリンメイドストア巣鴨`;
+
+            navigator.clipboard.writeText(tags)
+                .then(() => {
+                    document.getElementById("message").innerText =
+                        "ハッシュタグをコピーしました！";
+                })
+                .catch(() => {
+                    alert("コピーに失敗しました");
+                });
+        }
+
+        function openInstagram() {
+            window.open(
+                "https://www.instagram.com/create/story/",
+                "_blank"
+            );
+        }
+    </script>
+
+</body>
+</html>
